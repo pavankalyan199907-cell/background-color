@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        font-family: monospace;
+        justify-content: center;
+        text-align: center;
+        display: flex;
+    }
+</style>
+<body>
+    <div class="box">
+        <h1 id="ig">Welcome to your world</h1>
+        <p class="discripaction"></p>
+        <button onclick="changeh1()" class="but-1">Change Name</button>
+        <button onclick="changeh1color()">Change Color</button>
+        <button onclick="getdate()">Set Date</button>
+        <button id="colorBtn">Changer Body color</button>
+
+        <button onclick="resetAll()">Reset All</button>
+
+
+
+    </div>
+
+    <script>
+        function changeh1() {
+            let change = document.getElementById("ig").innerHTML = " Welcome to my world";
+
+        }
+        function changeh1color() {
+            let color = document.querySelector('h1');
+            color.style.color = "green";
+        }
+
+        function getdate() {
+            let date = document.querySelector("p").innerHTML = "Current date " + new Date();
+
+        }
+        function resetAll() {
+            document.getElementById("ig").innerHTML = "Welcome to your world";
+
+            let color = document.querySelector('h1');
+            color.style.color = "black";
+            let date = document.querySelector("p").innerHTML = "";
+            document.body.style.backgroundColor = "#ffffff"
+
+
+        }
+
+        const button = document.getElementById('colorBtn');
+
+
+        button.addEventListener('click', function () {
+            const color = ["gold", "black", "green", "yellow"]
+
+            const randomcolor = Math.floor(Math.random() * color.length)
+
+
+            document.body.style.backgroundColor = color[randomcolor];
+
+        });
+
+
+    </script>
+</body>
+
+</html>
